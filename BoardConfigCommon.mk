@@ -119,7 +119,7 @@ DEVICE_MANIFEST_FILE += $(COMMON_PATH)/manifest_c2_video.xml
 BOARD_USES_METADATA_PARTITION := true
 
 # Partitions
--include vendor/lineage/config/BoardConfigReservedSize.mk
+-include vendor/voltage/config/BoardConfigReservedSize.mk
 BOARD_BOOTIMAGE_PARTITION_SIZE := 100663296
 BOARD_DTBOIMG_PARTITION_SIZE := 25165824
 BOARD_VENDOR_BOOTIMAGE_PARTITION_SIZE := 100663296
@@ -181,11 +181,11 @@ endif
 # Verified Boot
 BOARD_AVB_ENABLE := true
 
-ifneq ($(wildcard vendor/lineage-priv/keys/avb_vbmeta.pem),)
+ifneq ($(wildcard vendor/voltage-priv/keys/avb_vbmeta.pem),)
 AVB_CUSTOM_ALGORITHM := SHA256_RSA4096
-AVB_CUSTOM_KEY_PATH := vendor/lineage-priv/keys/avb_vbmeta.pem
+AVB_CUSTOM_KEY_PATH := vendor/voltage-priv/keys/avb_vbmeta.pem
 AVB_CUSTOM_VBMETA_SYSTEM_ALGORITHM := SHA256_RSA2048
-AVB_CUSTOM_VBMETA_SYSTEM_KEY_PATH := vendor/lineage-priv/keys/avb_vbmeta_system.pem
+AVB_CUSTOM_VBMETA_SYSTEM_KEY_PATH := vendor/voltage-priv/keys/avb_vbmeta_system.pem
 endif
 
 ifneq (,$(AVB_CUSTOM_KEY_PATH))
